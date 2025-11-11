@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UMKM Empowerment Model</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 40px;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .diagram {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            text-align: center;
+            width: 100%;
+            max-width: 500px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeIn 0.6s ease forwards;
+            opacity: 0;
+        }
+
+        .box:nth-child(1) { animation-delay: 0.1s; }
+        .box:nth-child(3) { animation-delay: 0.3s; }
+        .box:nth-child(5) { animation-delay: 0.5s; }
+        .box:nth-child(7) { animation-delay: 0.7s; }
+
+        .box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        .box.x1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .box.x2 {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .box.m {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .box.y {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .box-label {
+            font-size: 14px;
+            font-weight: 600;
+            opacity: 0.9;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .box-title {
+            font-size: 22px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .arrow {
+            width: 0;
+            height: 0;
+            border-left: 20px solid transparent;
+            border-right: 20px solid transparent;
+            border-top: 30px solid #667eea;
+            position: relative;
+            animation: bounce 2s ease-in-out infinite;
+            opacity: 0;
+            animation: fadeIn 0.6s ease forwards, bounce 2s ease-in-out infinite;
+        }
+
+        .arrow:nth-child(2) { 
+            animation-delay: 0.2s;
+            border-top-color: #667eea;
+        }
+        .arrow:nth-child(4) { 
+            animation-delay: 0.4s;
+            border-top-color: #f093fb;
+        }
+        .arrow:nth-child(6) { 
+            animation-delay: 0.6s;
+            border-top-color: #4facfe;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(10px);
+            }
+        }
+
+        .description {
+            margin-top: 40px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .description h2 {
+            color: #333;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .description p {
+            color: #666;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            .box {
+                padding: 20px 25px;
+            }
+
+            .box-title {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>UMKM Empowerment Model</h1>
+        
+        <div class="diagram">
+            <div class="box x1">
+                <div class="box-label">X1</div>
+                <div class="box-title">Community Engagement</div>
+            </div>
+
+            <div class="arrow"></div>
+
+            <div class="box x2">
+                <div class="box-label">X2</div>
+                <div class="box-title">Artificial Intelligence Utilization</div>
+            </div>
+
+            <div class="arrow"></div>
+
+            <div class="box m">
+                <div class="box-label">M (Mediator)</div>
+                <div class="box-title">Soft Skill Development</div>
+            </div>
+
+            <div class="arrow"></div>
+
+            <div class="box y">
+                <div class="box-label">Y (Outcome)</div>
+                <div class="box-title">UMKM Empowerment & Performance</div>
+            </div>
+        </div>
+
+        <div class="description">
+            <h2>Model Description</h2>
+            <p>
+                This diagram illustrates a sequential mediation model where <strong>Community Engagement (X1)</strong> 
+                influences <strong>Artificial Intelligence Utilization (X2)</strong>, which then affects 
+                <strong>Soft Skill Development (M)</strong> as a mediating variable, ultimately leading to 
+                <strong>UMKM Empowerment & Performance (Y)</strong> as the final outcome.
+            </p>
+        </div>
+    </div>
+</body>
+</html>
